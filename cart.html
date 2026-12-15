@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag | Aurelia Jewels</title>
+  <meta name="description" content="Review your selected Aurelia Jewels pieces, adjust quantities, and proceed to WhatsApp checkout." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="cart">
+  <div id="announcementBar" class="announcement-bar"></div>
+  <header id="siteHeader" class="site-header"></header>
+  <div id="mobileDrawerRoot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Shopping Bag</span>
+        </nav>
+        <h1>Your Shopping Bag</h1>
+        <p>Complimentary insured shipping applies automatically on orders of ₹2,999 or more.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="cartRoot"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

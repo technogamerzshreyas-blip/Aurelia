@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Collection | Aurelia Jewels</title>
+  <meta name="description" content="Browse rings, necklaces, earrings, bracelets, watches, and leather bags at Aurelia Jewels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shop">
+  <div id="announcementBar" class="announcement-bar"></div>
+  <header id="siteHeader" class="site-header"></header>
+  <div id="mobileDrawerRoot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Shop</span>
+        </nav>
+        <h1>The Boutique Collection</h1>
+        <p>Filter by category, precious finish, or price to discover your next signature piece.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filters & Search Toolbar -->
+        <div class="shop-toolbar">
+          <div id="categoryPills" class="category-pills" role="group" aria-label="Category filter"></div>
+
+          <div class="shop-controls-row">
+            <div class="input-with-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="shopSearch" class="sr-only">Search jewelry and accessories</label>
+              <input id="shopSearch" type="search" class="form-control" placeholder="Search rings, pearls, watches..." />
+            </div>
+
+            <div>
+              <label for="materialFilter" class="sr-only">Filter by material</label>
+              <select id="materialFilter" class="form-control"></select>
+            </div>
+
+            <div>
+              <label for="priceSort" class="sr-only">Sort products</label>
+              <select id="priceSort" class="form-control">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-results-meta">
+          <span id="shopResultsCount">Loading pieces...</span>
+          <button type="button" id="resetFiltersBtn" class="btn btn--ghost btn--sm">Reset Filters</button>
+        </div>
+
+        <div id="shopProductsGrid" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
