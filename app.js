@@ -68,6 +68,36 @@
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   };
 
+  window.handleImageFallback = function (img) {
+    if (!img) return;
+    const step = Number(img.dataset.fbStep || '0');
+    const localFlat = img.dataset.altPath;
+    const remoteUrl = img.dataset.fallbackUrl;
+
+    if (step === 0 && localFlat) {
+      img.dataset.fbStep = '1';
+      img.src = localFlat;
+      return;
+    }
+    if (step <= 1 && remoteUrl) {
+      img.dataset.fbStep = '2';
+      img.src = remoteUrl;
+      return;
+    }
+    img.onerror = null;
+    img.dataset.fbStep = '3';
+    img.src = window.getLuxuryFallback(img.alt || 'Aurelia Jewels');
+  };
+
+  function repairBrokenImages() {
+    document.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', () => window.handleImageFallback(img));
+      if (img.complete && img.naturalWidth === 0) {
+        window.handleImageFallback(img);
+      }
+    });
+  }
+
   function getMaterialDotClass(material) {
     const slug = String(material || '').toLowerCase().replace(/\s+/g, '');
     if (slug === 'gold') return 'swatch-dot--gold';
@@ -1450,5 +1480,7 @@
     else if (page === 'cart') initCartPage();
     else if (page === 'checkout') initCheckoutPage();
     else if (page === 'orders') initOrdersPage();
+
+    repairBrokenImages();
   });
 })();

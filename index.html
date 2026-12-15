@@ -52,8 +52,10 @@
           <div class="hero-arch-frame">
             <img
               src="assets/hero-model.jpg"
+              data-alt-path="hero-model.jpg"
+              data-fallback-url="https://images.unsplash.com/photo-1788499584555-72f6fea7d78e?auto=format&fit=crop&w=1400&q=85"
               alt="Editorial portrait showcasing Aurelia Jewels 18k gold pendant, earrings, and bangle"
-              onerror="this.onerror=null;this.src=window.getLuxuryFallback('The Lumiere Edit')"
+              onerror="if(window.handleImageFallback){window.handleImageFallback(this);}"
             />
           </div>
 
